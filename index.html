@@ -39,7 +39,7 @@
       --glass: rgba(22, 25, 42, .55); --glass-hi: rgba(255, 255, 255, .06);
       --violet: #8b5cf6; --blue: #3b82f6; --cyan: #22d3ee; --pink: #ec4899;
       --avatar: url("https://avatars.githubusercontent.com/u/133112037?s=400");
-      --header-bg: rgba(7, 8, 15, .7); --card1: rgba(30, 34, 58, .75); --card2: rgba(14, 16, 30, .85);
+      --header-bg: rgba(7, 8, 15, .7); --header-solid: rgba(7, 8, 15, .94); --card1: rgba(30, 34, 58, .75); --card2: rgba(14, 16, 30, .85);
       --desc: #b6bbd2; --kicker: #c4b5fd; --hover-line: rgba(255, 255, 255, .25); --info-bg: rgba(255, 255, 255, .025);
       --star: 210, 220, 255; --link-line: 167, 139, 250; --h1-glow: rgba(139, 92, 246, .35); --ring3: rgba(255, 255, 255, .06);
       --tag-mix: #fff; --aurora-op: .55; --icon-edge: rgba(255, 255, 255, .12);
@@ -48,7 +48,7 @@
     :root[data-theme="light"] {
       --bg: #f4f5fb; --bg2: #ffffff; --text: #151827; --muted: #5d6380; --line: rgba(20, 24, 50, .1);
       --glass: rgba(255, 255, 255, .72); --glass-hi: rgba(20, 24, 50, .04);
-      --header-bg: rgba(244, 245, 251, .78); --card1: rgba(255, 255, 255, .96); --card2: rgba(248, 249, 253, .96);
+      --header-bg: rgba(244, 245, 251, .78); --header-solid: rgba(244, 245, 251, .96); --card1: rgba(255, 255, 255, .96); --card2: rgba(248, 249, 253, .96);
       --desc: #4b5170; --kicker: #6d28d9; --hover-line: rgba(20, 24, 50, .25); --info-bg: rgba(255, 255, 255, .65);
       --star: 80, 90, 160; --link-line: 124, 58, 237; --h1-glow: rgba(139, 92, 246, .16); --ring3: rgba(20, 24, 50, .08);
       --tag-mix: #1b1538; --aurora-op: .32; --icon-edge: rgba(20, 24, 50, .08);
@@ -76,7 +76,8 @@
       padding: calc(14px + env(safe-area-inset-top)) 0 14px;
       transition: background .3s, backdrop-filter .3s, border-color .3s; border-bottom: 1px solid transparent;
     }
-    header.scrolled { background: var(--header-bg); backdrop-filter: blur(14px) saturate(1.4); border-color: var(--line); }
+    header.scrolled { background: var(--header-solid); border-color: var(--line); }
+    @media (hover: hover) and (pointer: fine) { header.scrolled { background: var(--header-bg); backdrop-filter: blur(14px) saturate(1.4); } }
     .bar { display: flex; align-items: center; gap: 12px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
     .logo img { width: 34px; height: 34px; }
@@ -84,11 +85,11 @@
     .spacer { flex: 1; }
     .gh {
       display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 600;
-      padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px);
+      padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line);
     }
     .gh:hover { border-color: var(--hover-line); }
     .gh img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-    .theme-pick { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .theme-pick { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); }
     .theme-pick button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; font-size: 15px; line-height: 1; cursor: pointer; opacity: .5; transition: opacity .15s, background .15s; }
     .theme-pick button:hover { opacity: .85; }
     html[data-theme-pref="auto"] .theme-pick [data-theme-set="auto"],
@@ -98,12 +99,14 @@
     /* ================= Hero 3D ================= */
     .hero { position: relative; min-height: min(100svh, 860px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; isolation: isolate; }
     #stars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-    .aurora { position: absolute; inset: -20% -10%; z-index: -2; filter: blur(70px); opacity: var(--aurora-op); pointer-events: none; }
-    .aurora i { position: absolute; border-radius: 50%; mix-blend-mode: screen; animation: drift 18s ease-in-out infinite alternate; }
-    .aurora i:nth-child(1) { width: 46vw; height: 46vw; left: 8%; top: 12%; background: radial-gradient(circle, var(--violet), transparent 65%); }
-    .aurora i:nth-child(2) { width: 40vw; height: 40vw; right: 6%; top: 20%; background: radial-gradient(circle, var(--blue), transparent 65%); animation-duration: 22s; animation-delay: -6s; }
-    .aurora i:nth-child(3) { width: 30vw; height: 30vw; left: 38%; bottom: 0; background: radial-gradient(circle, var(--cyan), transparent 65%); opacity: .6; animation-duration: 26s; animation-delay: -12s; }
+    .aurora { position: absolute; inset: -20% -10%; z-index: -2; opacity: var(--aurora-op); pointer-events: none; }
+    .aurora i { position: absolute; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; will-change: transform; }
+    @media (pointer: coarse), (max-width: 860px) { .aurora i { animation: none; } }
+    .aurora i:nth-child(1) { width: 46vw; height: 46vw; left: 8%; top: 12%; background: radial-gradient(circle, var(--violet) 0%, transparent 70%); }
+    .aurora i:nth-child(2) { width: 40vw; height: 40vw; right: 6%; top: 20%; background: radial-gradient(circle, var(--blue) 0%, transparent 70%); animation-duration: 22s; animation-delay: -6s; }
+    .aurora i:nth-child(3) { width: 30vw; height: 30vw; left: 38%; bottom: 0; background: radial-gradient(circle, var(--cyan) 0%, transparent 70%); opacity: .6; animation-duration: 26s; animation-delay: -12s; }
     @keyframes drift { to { transform: translate(6vw, -4vh) scale(1.15); } }
+    .hero.off *, .hero.off *::before, .hero.off *::after { animation-play-state: paused !important; }
     .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--bg)); z-index: -1; }
 
     .hero-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding-top: 90px; padding-bottom: 40px; }
@@ -123,7 +126,7 @@
     .cta { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px;
-      padding: 13px 22px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px);
+      padding: 13px 22px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass);
       transition: transform .2s, box-shadow .2s, border-color .2s;
     }
     .btn:hover { transform: translateY(-2px); border-color: var(--hover-line); }
@@ -148,17 +151,20 @@
     .core::before {
       content: ""; position: absolute; inset: -40%; border-radius: 50%;
       background: radial-gradient(circle, rgba(139, 92, 246, .55), rgba(59, 130, 246, .2) 45%, transparent 70%);
-      animation: pulse 4s ease-in-out infinite;
+      animation: pulse 4s ease-in-out infinite; will-change: transform, opacity;
     }
     @keyframes pulse { 50% { transform: scale(1.12); opacity: .8; } }
     .core-ring {
-      position: absolute; inset: 0; border-radius: 50%; padding: 4px;
-      background: conic-gradient(from var(--a, 0deg), var(--violet), var(--blue), var(--cyan), var(--pink), var(--violet));
-      animation: hue 6s linear infinite; box-shadow: 0 0 50px rgba(139, 92, 246, .55);
+      position: absolute; inset: 0; border-radius: 50%; padding: 4px; overflow: hidden; isolation: isolate;
+      box-shadow: 0 0 50px rgba(139, 92, 246, .55);
     }
-    @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-    @keyframes hue { to { --a: 360deg; } }
-    .core-ring a { display: block; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--bg); background: var(--avatar) center / cover, var(--bg2); }
+    .core-ring::before {
+      content: ""; position: absolute; inset: -25%; z-index: -1; will-change: transform;
+      background: conic-gradient(var(--violet), var(--blue), var(--cyan), var(--pink), var(--violet));
+      animation: ring-spin 6s linear infinite;
+    }
+    @keyframes ring-spin { to { transform: rotate(360deg); } }
+    .core-ring a { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--bg); background: var(--avatar) center / cover, var(--bg2); }
 
     /* Kéo để xoay quỹ đạo */
     .scene { cursor: grab; touch-action: pan-y; }
@@ -440,6 +446,7 @@
     // vừa kéo xong thì không mở link avatar
     scene.addEventListener('click', e => { if (drag?.wasDrag) { e.preventDefault(); e.stopPropagation(); } }, true);
 
+    let orbitRAF = 0;
     function orbit(now) {
       const dt = Math.min(50, now - last); last = now;
       if (!drag && !reduce) {
@@ -462,28 +469,35 @@
         p.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
         p.style.zIndex = depth > 0 ? 20 : 5;
         p.style.opacity = 0.45 + (depth + 1) * 0.275;
-        p.style.filter = depth < -0.2 ? `blur(${(-depth - 0.2) * 1.6}px)` : 'none';
       });
-      requestAnimationFrame(orbit);
+      orbitRAF = heroOn ? requestAnimationFrame(orbit) : 0;
     }
-    requestAnimationFrame(orbit);
 
     /* ---------- Bầu trời sao + hạt sáng ---------- */
     const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
     const hero = document.getElementById('hero');
-    let W, H, DPR, stars = [], mouse = { x: -999, y: -999 };
+    let W = 0, H = 0, DPR, stars = [], mouse = { x: -999, y: -999 };
+    const coarse = matchMedia('(pointer: coarse)').matches;
     function resize() {
-      DPR = Math.min(2, devicePixelRatio || 1);
-      W = hero.clientWidth; H = hero.clientHeight;
+      const nw = hero.clientWidth, nh = hero.clientHeight;
+      // điện thoại: thanh địa chỉ ẩn/hiện khi cuộn cũng làm "resize" -> bỏ qua nếu chỉ đổi chiều cao chút ít
+      if (nw === W && Math.abs(nh - H) < 160) return;
+      DPR = coarse ? 1 : Math.min(1.5, devicePixelRatio || 1);
+      W = nw; H = nh;
       cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const n = Math.round(Math.min(140, (W * H) / 9000));
+      const n = Math.round(Math.min(coarse ? 45 : 110, (W * H) / (coarse ? 12000 : 9000)));
       stars = Array.from({ length: n }, () => ({
         x: Math.random() * W, y: Math.random() * H, z: Math.random() * 0.9 + 0.1,
         vx: (Math.random() - .5) * 0.08, vy: (Math.random() - .5) * 0.08, tw: Math.random() * Math.PI * 2,
       }));
     }
-    resize(); addEventListener('resize', resize);
+    resize();
+    let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(resize, 200); });
+    let starRAF = 0, lastDraw = 0;
     function draw(t) {
+      starRAF = heroOn && !reduce ? requestAnimationFrame(draw) : 0;
+      if (coarse && t - lastDraw < 32) return;   // điện thoại: ~30 khung/giây là đủ cho sao lấp lánh
+      lastDraw = t;
       ctx.clearRect(0, 0, W, H);
       const px = (mouse.x - W / 2) * 0.02, py = (mouse.y - H / 2) * 0.02;
       for (const s of stars) {
@@ -492,16 +506,29 @@
         const x = s.x - px * s.z * 3, y = s.y - py * s.z * 3;
         const a = 0.35 + 0.45 * Math.abs(Math.sin(t / 900 + s.tw)) * s.z;
         ctx.fillStyle = `rgba(${STAR},${a})`;
-        ctx.beginPath(); ctx.arc(x, y, s.z * 1.6, 0, 7); ctx.fill();
+        const rr = s.z * 1.6;
+        ctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);   // hạt nhỏ: hình vuông trông như chấm tròn, vẽ nhanh hơn nhiều
+        if (mouse.x < 0) continue;
         const d = Math.hypot(x - mouse.x, y - mouse.y);
         if (d < 150) {
           ctx.strokeStyle = `rgba(${LINK},${(1 - d / 150) * 0.5})`; ctx.lineWidth = 0.8;
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
-      if (!reduce) requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
+
+    // Chỉ chạy hiệu ứng khi phần đầu trang đang hiện trên màn hình và tab đang mở
+    let heroOn = false, heroSeen = true;
+    const setHero = () => {
+      const on = heroSeen && !document.hidden;
+      if (on === heroOn) return;
+      heroOn = on;
+      hero.classList.toggle('off', !on);
+      if (on) { last = performance.now(); if (!orbitRAF) orbitRAF = requestAnimationFrame(orbit); if (!starRAF) starRAF = requestAnimationFrame(draw); }
+    };
+    new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; setHero(); }, { rootMargin: '-2px 0px' }).observe(hero);
+    document.addEventListener('visibilitychange', setHero);
+    setHero();
 
     hero.addEventListener('pointermove', e => {
       const r = hero.getBoundingClientRect();
@@ -513,7 +540,8 @@
 
     // Header mờ khi cuộn
     const header = document.getElementById('top');
-    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 20), { passive: true });
+    let scrolled = null;
+    addEventListener('scroll', () => { const s = scrollY > 20; if (s !== scrolled) { scrolled = s; header.classList.toggle('scrolled', s); } }, { passive: true });
   </script>
 </body>
 </html>
